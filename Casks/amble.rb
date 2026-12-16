@@ -5,8 +5,7 @@ cask "amble" do
   sha256 arm:   "7936b1dffc030686676f6893799501b3ec2ed3fe93712e50702325ea039cb728",
          intel: "8547cea47e0df3858b7450449cbcf41be2c063b4d46834973217bf8f00f8e21f"
 
-  url "https://github.com/AmbleCode/amble-releases/releases/download/v#{version}/Amble-#{version}-#{arch}.dmg",
-      verified: "github.com/AmbleCode/amble-releases/"
+  url "https://github.com/AmbleCode/amble-releases/releases/download/v#{version}/Amble-#{version}-#{arch}.dmg"
   name "Amble"
   desc "AI coding agents workspace"
   homepage "https://github.com/AmbleCode/amble-releases"
@@ -24,6 +23,10 @@ cask "amble" do
 
   zap trash: [
     "~/Library/Application Support/Amble Foundation",
+    "~/Library/Application Support/Lyre Foundation",
+    "~/Library/HTTPStorages/net.lyrestudio.lyre.desktop",
+    "~/Library/Logs/Amble Studio",
+    "~/Library/Logs/Lyre Studio",
     "~/Library/Preferences/net.lyrestudio.lyre.desktop.plist",
     "~/Library/Saved Application State/net.lyrestudio.lyre.desktop.savedState",
   ]
