@@ -1,0 +1,30 @@
+cask "amble" do
+  arch arm: "arm64", intel: "x64"
+
+  version "0.2.5"
+  sha256 arm:   "7936b1dffc030686676f6893799501b3ec2ed3fe93712e50702325ea039cb728",
+         intel: "8547cea47e0df3858b7450449cbcf41be2c063b4d46834973217bf8f00f8e21f"
+
+  url "https://github.com/AmbleCode/amble-releases/releases/download/v#{version}/Amble-#{version}-#{arch}.dmg",
+      verified: "github.com/AmbleCode/amble-releases/"
+  name "Amble"
+  desc "AI coding agents workspace"
+  homepage "https://github.com/AmbleCode/amble-releases"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  auto_updates true
+  depends_on macos: :ventura
+
+  # The disk image ships the bundle as "Lyre Foundation.app"; install it as Amble.app.
+  app "Lyre Foundation.app", target: "Amble.app"
+
+  zap trash: [
+    "~/Library/Application Support/Amble Foundation",
+    "~/Library/Preferences/net.lyrestudio.lyre.desktop.plist",
+    "~/Library/Saved Application State/net.lyrestudio.lyre.desktop.savedState",
+  ]
+end
