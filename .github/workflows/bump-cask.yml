@@ -1,0 +1,68 @@
+name: Bump Amble cask
+
+# Follows the public "latest" release on AmbleCode/amble-releases. Releases are
+# published as pre-releases and promoted by hand, so this only moves the cask
+# once a release is promoted. No secret is needed: the repository's own
+# GITHUB_TOKEN writes to this tap and the releases repository is public.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to use instead of the latest one (for example v0.2.5)
+        required: false
+      dry_run:
+        description: Show the change without committing it
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump-cask
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find the release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_INPUT: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -n "$TAG_INPUT" ]; then
+            gh api "repos/AmbleCode/amble-releases/releases/tags/$TAG_INPUT" > "$RUNNER_TEMP/release.json"
+          else
+            gh api repos/AmbleCode/amble-releases/releases/latest > "$RUNNER_TEMP/release.json"
+          fi
+          tag=$(jq -r .tag_name "$RUNNER_TEMP/release.json")
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          gh release download "$tag" --repo AmbleCode/amble-releases --pattern SHA256SUMS.txt --dir "$RUNNER_TEMP"
+
+      - name: Update the cask
+        id: bump
+        run: |
+          set -euo pipefail
+          new=$(python3 -I .github/scripts/bump_cask.py "${{ steps.release.outputs.tag }}" "$RUNNER_TEMP/release.json" "$RUNNER_TEMP/SHA256SUMS.txt")
+          echo "version=$new" >> "$GITHUB_OUTPUT"
+          if [ -z "$new" ]; then echo "Cask already current."; else git diff; fi
+
+      - name: Syntax check
+        if: steps.bump.outputs.version != ''
+        run: ruby -c Casks/amble.rb
+
+      - name: Commit
+        if: steps.bump.outputs.version != '' && !inputs.dry_run
+        run: |
+          set -euo pipefail
+          git config user.name "amble-tap-bot"
+          git config user.email "amble-tap-bot@users.noreply.github.com"
+          git commit -am "Update Amble cask to ${{ steps.bump.outputs.version }}"
+          git push
