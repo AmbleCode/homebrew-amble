@@ -1,9 +1,9 @@
 cask "amble" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.2.5"
-  sha256 arm:   "7936b1dffc030686676f6893799501b3ec2ed3fe93712e50702325ea039cb728",
-         intel: "8547cea47e0df3858b7450449cbcf41be2c063b4d46834973217bf8f00f8e21f"
+  version "0.2.6"
+  sha256 arm:   "bf53680ccf4ce3dbff2d2375f33f2ecaa45c0281c1a21120c470a546ad31be3f",
+         intel: "94d198f012927582f2d027e3f167c3479c4a20e42249f9814e9553553843665c"
 
   url "https://github.com/AmbleCode/amble-releases/releases/download/v#{version}/Amble-#{version}-#{arch}.dmg"
   name "Amble"
