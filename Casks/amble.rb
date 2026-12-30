@@ -5,10 +5,10 @@ cask "amble" do
   sha256 arm:   "287ad837b8e64d46c526e91801f8336352e79470164c4685106e019a62e937c9",
          intel: "d3b72eb4d47fd09979067354cd8e4baf0245f580340b717d6e38d60523f3cd3e"
 
-  url "https://github.com/AmbleCode/amble-releases/releases/download/v#{version}/Amble-#{version}-#{arch}.dmg"
+  url "https://github.com/AmbleCode/Amble/releases/download/v#{version}/Amble-#{version}-#{arch}.dmg"
   name "Amble"
   desc "AI coding agents workspace"
-  homepage "https://github.com/AmbleCode/amble-releases"
+  homepage "https://github.com/AmbleCode/Amble"
 
   livecheck do
     url :url
