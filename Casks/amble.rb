@@ -1,9 +1,9 @@
 cask "amble" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.2.8"
-  sha256 arm:   "287ad837b8e64d46c526e91801f8336352e79470164c4685106e019a62e937c9",
-         intel: "d3b72eb4d47fd09979067354cd8e4baf0245f580340b717d6e38d60523f3cd3e"
+  version "0.2.9"
+  sha256 arm:   "e6fee073ed4d68fc0e4365faddc4368706b087c70d64ee8fcd9298374d408eaf",
+         intel: "fed248c72988e956891d4b4dad93f91810f3a2a2e76b0bf5f01a42e31cc515ad"
 
   url "https://github.com/AmbleCode/amble-releases/releases/download/v#{version}/Amble-#{version}-#{arch}.dmg"
   name "Amble"
@@ -18,8 +18,8 @@ cask "amble" do
   auto_updates true
   depends_on macos: :ventura
 
-  # The disk image ships the bundle as "Lyre Foundation.app"; install it as Amble.app.
-  app "Lyre Foundation.app", target: "Amble.app"
+  # The disk image ships Amble.app.
+  app "Amble.app"
 
   zap trash: [
     "~/Library/Application Support/Amble Foundation",
